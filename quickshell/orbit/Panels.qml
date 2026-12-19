@@ -53,7 +53,9 @@ Item {
         side: "left"; title: "System"
         open: root.active === "left"
         onCloseRequested: root.active = ""
-        SystemPanel { open: root.active === "left"; onManage: tab => { net.setTab(tab); root.active = "network" } }
+        fit: sysPanel.contentHeight
+        corner: Component { PowerSection { active: root.active === "left" } }
+        SystemPanel { id: sysPanel; open: root.active === "left"; onManage: tab => { net.setTab(tab); root.active = "network" } }
     }
     EdgePanel {
         side: "right"; title: "Day"

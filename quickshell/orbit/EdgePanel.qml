@@ -11,14 +11,17 @@ PanelWindow {
     property bool open: false
     property string title: ""
     signal closeRequested()
+    property real fit: 0                // content height: the panel is only as tall as this needs (0 = full height)
+    property Component corner: null     // shown at the right of the title
     default property alias content: body.data
 
     readonly property real panelWidth: 380
     readonly property real travel: panelWidth + 24
 
-    anchors { top: true; bottom: true; left: side === "left"; right: side === "right" }
+    anchors { top: true; bottom: win.fit <= 0; left: side === "left"; right: side === "right" }
     margins { top: 12; bottom: 12; left: 12; right: 12 }
     implicitWidth: panelWidth
+    implicitHeight: fit > 0 ? Math.min((screen ? screen.height : 1000) - 24, Math.ceil(body.y + fit + 20)) : 0
     visible: open || spring.moving
     color: "transparent"
     exclusiveZone: -1
@@ -45,6 +48,7 @@ PanelWindow {
             color: Theme.text
             font { family: Theme.fontUi; pixelSize: 18; weight: Font.DemiBold }
         }
+        Loader { anchors { right: parent.right; rightMargin: 20; verticalCenter: heading.verticalCenter } sourceComponent: win.corner }
         Item { id: body; anchors { top: heading.bottom; topMargin: 14; left: parent.left; right: parent.right; bottom: parent.bottom; margins: 20 } }
     }
 }

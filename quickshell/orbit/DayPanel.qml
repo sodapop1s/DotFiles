@@ -26,6 +26,10 @@ Flickable {
     readonly property var players: Mpris.players.values
     readonly property var player: players.find(p => p.isPlaying) || players[0] || null
 
+    // sections with nothing connected stay hidden (Canvas is set up in the Study window, Super+E)
+    readonly property bool hasClasses: school.calendarOn || school.todayEvents.length > 0
+    readonly property bool hasDue: school.configured || school.upcoming.length > 0 || school.overdue.length > 0
+
     component Label: Text { color: Theme.muted; font { family: Theme.fontUi; pixelSize: 11; capitalization: Font.AllUppercase; letterSpacing: 1 } }
     component Rule: Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.hairline }
     component Body: Text { color: Theme.text; elide: Text.ElideRight; textFormat: Text.PlainText; font { family: Theme.fontUi; pixelSize: Theme.sizeUi } }
@@ -41,7 +45,7 @@ Flickable {
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: btn.clicked() }
     }
 
-    Label { text: "Classes" }
+    Label { visible: root.hasClasses; text: "Classes" }
     Repeater {
         model: root.school.todayEvents.slice(0, 5)
         delegate: RowLayout {
@@ -52,12 +56,12 @@ Flickable {
         }
     }
     Note {
-        visible: root.school.todayEvents.length === 0
-        text: root.school.calendarOn ? "No more classes today." : "Calendar not connected."
+        visible: root.hasClasses && root.school.todayEvents.length === 0
+        text: "No more classes today."
     }
-    Rule {}
+    Rule { visible: root.hasClasses }
 
-    Label { text: "Due soon" }
+    Label { visible: root.hasDue; text: "Due soon" }
     Repeater {
         model: root.school.upcoming.slice(0, 5)
         delegate: ColumnLayout {
@@ -76,12 +80,12 @@ Flickable {
         color: Theme.crit; font { family: Theme.fontUi; pixelSize: 12 }
     }
     Note {
-        visible: root.school.upcoming.length === 0 && root.school.overdue.length === 0
-        text: root.school.configured ? "Nothing due." : "Canvas not connected."
+        visible: root.hasDue && root.school.upcoming.length === 0 && root.school.overdue.length === 0
+        text: "Nothing due."
     }
-    Rule {}
+    Rule { visible: root.hasDue }
 
-    Label { text: "Now playing" }
+    Label { visible: root.player !== null; text: "Now playing" }
     ColumnLayout {
         visible: root.player !== null
         Layout.fillWidth: true; spacing: 10
@@ -97,8 +101,7 @@ Flickable {
             Button { text: "Next"; onClicked: if (root.player) root.player.next() }
         }
     }
-    Note { visible: root.player === null; text: "Nothing playing." }
-    Rule {}
+    Rule { visible: root.player !== null }
 
     Label { text: "Notifications" }
     NotificationsSection { store: flick.store; host: flick.host }

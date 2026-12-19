@@ -1,11 +1,10 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell.Io
 
-// Restart and power off. The first click arms a button and the second one, within 4 seconds, runs it.
-RowLayout {
+// Restart and power off, as icons in the panel's corner. The first click arms a button (it grows to ask) and the
+// second one, within 4 seconds, runs it.
+Row {
     id: root
-    Layout.fillWidth: true
     spacing: 8
 
     property bool active: false          // the panel is open; closing it disarms
@@ -21,12 +20,20 @@ RowLayout {
     Timer { id: disarm; interval: 4000; onTriggered: root.armed = "" }
     Process { id: proc }
 
-    Text {
-        text: root.armed ? "Click again to confirm" : "Power"
-        color: root.armed ? Theme.warn : Theme.muted
-        Layout.fillWidth: true
-        font { family: Theme.fontUi; pixelSize: Theme.sizeUi }
+    component PowerButton: Rectangle {
+        id: btn
+        property string action
+        property int icon
+        property string ask
+        readonly property bool hot: root.armed === action
+        width: hot ? askText.implicitWidth + 24 : 32
+        height: 32; radius: 16
+        color: hot ? Theme.crit : area.containsMouse ? Theme.hairline : Theme.raised
+        Behavior on width { NumberAnimation { duration: 120 } }
+        Icon { visible: !btn.hot; anchors.centerIn: parent; code: btn.icon; size: 17 }
+        Text { id: askText; visible: btn.hot; anchors.centerIn: parent; text: btn.ask; color: Theme.bg; font { family: Theme.fontUi; pixelSize: 12; weight: Font.DemiBold } }
+        MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.press(btn.action) }
     }
-    Chip { text: "Restart"; danger: true; selected: root.armed === "reboot"; onClicked: root.press("reboot") }
-    Chip { text: "Power off"; danger: true; selected: root.armed === "poweroff"; onClicked: root.press("poweroff") }
+    PowerButton { action: "reboot"; icon: 0xF0709; ask: "Restart?" }
+    PowerButton { action: "poweroff"; icon: 0xF0425; ask: "Power off?" }
 }
