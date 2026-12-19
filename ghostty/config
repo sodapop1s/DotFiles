@@ -1,6 +1,6 @@
 # Colors, palette and fonts are generated from nixos/modules/theme/tokens.nix.
-config-file = /run/current-system/sw/share/rice-theme/ghostty/rice
-config-file = /run/current-system/sw/share/rice-theme/ghostty/fonts
+config-file = /home/soda/DotFiles/theme/ghostty/rice
+config-file = /home/soda/DotFiles/theme/ghostty/fonts
 
 window-padding-x = 10
 window-padding-y = 8

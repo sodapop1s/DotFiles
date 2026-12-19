@@ -1,0 +1,22 @@
+// Generated from nixos/modules/theme/tokens.nix. include "/home/soda/DotFiles/theme/niri.kdl"
+layout {
+    border {
+        active-color "#4C9EFF"
+        inactive-color "#2C313A"
+        urgent-color "#F2555A"
+    }
+    focus-ring {
+        active-color "#4C9EFF"
+        inactive-color "#2C313A"
+        urgent-color "#F2555A"
+    }
+}
+animations {
+    workspace-switch { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    window-open { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    window-close { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    horizontal-view-movement { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    window-movement { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    window-resize { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+    overview-open-close { spring damping-ratio=0.750000 stiffness=700 epsilon=0.000100; }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Lock, blank and suspend when idle
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/DotFiles/bin/orbit-idle run
+Restart=on-failure
+RestartSec=2

@@ -3,7 +3,7 @@
 #   notability-sync.sh setup     sign in to Google once (opens your browser; the token stays in ~/.config/rclone)
 #   notability-sync.sh sync      copy new and changed files down
 #   notability-sync.sh status    -> {configured, last, files}
-# Needs rclone. It is found on PATH, else in the Nix store, else fetched with `nix shell`.
+# Needs rclone on PATH.
 set -u
 REMOTE=notability
 FOLDER_ID="1emgR-Zi0Wzip_2Xq75n3hwyOMGGR30kS"
@@ -11,11 +11,7 @@ DEST="$HOME/Notability"
 STAMP="$HOME/.local/state/qs-orbit-notability-sync"
 fail() { jq -cn --arg e "$1" '{error:$e}'; exit 1; }
 
-rc() {
-  if command -v rclone >/dev/null 2>&1; then rclone "$@"; return; fi
-  local bin; bin=$(ls -d /nix/store/*-rclone-[0-9]*/bin/rclone 2>/dev/null | head -n 1)
-  if [ -n "$bin" ]; then "$bin" "$@"; else nix shell nixpkgs#rclone -c rclone "$@"; fi
-}
+rc() { rclone "$@"; }
 configured() { rc listremotes 2>/dev/null | grep -qx "$REMOTE:"; }
 
 case ${1:-} in

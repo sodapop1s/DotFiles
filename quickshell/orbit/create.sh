@@ -45,7 +45,7 @@ java_for() { # major -> path of a JDK with that major, taken from existing insta
     p=$(sed -n 's/^JavaPath=\(.*\)$/\1/p' "$f" | head -n 1)
     case $p in *"openjdk-$major."*|*"jdk-$major"*|*"temurin-$major"*) [ -x "$p" ] && { echo "$p"; return; } ;; esac
   done
-  for p in /nix/store/*-openjdk-"$major".*/bin/java /usr/lib/jvm/*"$major"*/bin/java; do [ -x "$p" ] && { echo "$p"; return; }; done
+  for p in /usr/lib/jvm/*"$major"*/bin/java; do [ -x "$p" ] && { echo "$p"; return; }; done
 }
 
 case ${1:-} in

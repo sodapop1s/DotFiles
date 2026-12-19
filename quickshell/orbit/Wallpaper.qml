@@ -4,7 +4,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 
 // The desktop background: Earth as seen from orbit, lit by the real sun, with the ISS marked.
-// Day/night maps and the compiled shader live in /run/current-system/sw/share/orbit (nixos/modules/wallpaper).
+// Day/night maps and the compiled shader live in ~/DotFiles/theme/wallpaper (built by bin/build-wallpaper).
 // Nothing animates. The sun position is recomputed once a minute (every 5 minutes on battery) and the
 // ISS position is re-read when the orbit-iss timer rewrites its file, so the scene redraws only then.
 PanelWindow {
@@ -16,7 +16,7 @@ PanelWindow {
     WlrLayershell.layer: WlrLayershell.Background
     WlrLayershell.namespace: "orbit-wallpaper"
 
-    readonly property string assets: Quickshell.env("ORBIT_ASSETS") || "/run/current-system/sw/share/orbit"
+    readonly property string assets: Quickshell.env("ORBIT_ASSETS") || Quickshell.env("HOME") + "/DotFiles/theme/wallpaper"
     // the place the lower-middle of the screen looks at, degrees (US east coast)
     readonly property real focusLat: 38
     readonly property real focusLon: -78

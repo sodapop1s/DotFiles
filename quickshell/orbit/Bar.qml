@@ -601,7 +601,7 @@ PanelWindow {
     }
 
     readonly property string _appScript: [
-        "for base in $(printf %s \"$HOME/.local/share:$HOME/.nix-profile/share:/etc/profiles/per-user/$USER/share:/run/current-system/sw/share:/nix/var/nix/profiles/default/share:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/var/lib/snapd/desktop:/usr/local/share:/usr/share:$XDG_DATA_DIRS\" | tr : \" \"); do",
+        "for base in $(printf %s \"$HOME/.local/share:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/var/lib/snapd/desktop:/usr/local/share:/usr/share:$XDG_DATA_DIRS\" | tr : \" \"); do",
         "  dir=\"$base/applications\"",
         "  [ -d \"$dir\" ] || continue",
         "  for f in \"$dir\"/*.desktop; do",

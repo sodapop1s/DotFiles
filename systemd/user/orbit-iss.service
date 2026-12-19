@@ -1,0 +1,7 @@
+[Unit]
+Description=Compute the ISS position for the wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/DotFiles/nixos/modules/wallpaper/iss.py
+Nice=15

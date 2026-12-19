@@ -104,6 +104,8 @@ spawn-at-startup "qs" "-c" "/home/soda/.config/quickshell/orbit"
 spawn-at-startup "spotify_player" "-d"
 // orbit draws its own wallpaper (Wallpaper.qml), so no swww-daemon here
 spawn-at-startup "xwayland-satellite" ":0"
+// asks for your password when a GUI app needs admin rights
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // restores the wallpaper last picked in the hub's Wallpaper applet (defaults to the previous one)
 environment {
     DISPLAY ":0"
@@ -233,7 +235,7 @@ binds {
     Mod+P       hotkey-overlay-title="Power Menu"           { spawn "wlogout"; }
 
     // Lock
-    Super+Alt+L hotkey-overlay-title="Lock the Screen"      { spawn "orbit-lock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen"      { spawn "/home/soda/DotFiles/bin/orbit-lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -484,11 +486,10 @@ binds {
 }
 
 // Lid close: only does something while the bar's "Lid off" switch is on (see quickshell/orbit/lid-close.sh).
-// logind ignores the lid (nixos/common.nix), so with the switch off closing the lid does nothing.
+// logind ignores the lid (arch/logind-lid.conf), so with the switch off closing the lid does nothing.
 switch-events {
     lid-close { spawn "bash" "/home/soda/.config/quickshell/orbit/lid-close.sh"; }
 }
 
-// Colors and animation springs come from the theme module (nixos/modules/theme/tokens.nix).
-// Needs a rebuild first; rice-switch refuses to switch while this file is missing.
-include "/run/current-system/sw/share/rice-theme/niri.kdl"
+// Colors and animation springs, generated from nixos/modules/theme/tokens.nix.
+include "/home/soda/DotFiles/theme/niri.kdl"

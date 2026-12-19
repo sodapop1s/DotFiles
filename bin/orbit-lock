@@ -1,0 +1,4 @@
+#!/bin/sh
+# Themed swaylock; never starts a second locker.
+pgrep -x swaylock >/dev/null && exit 0
+exec swaylock -f -C "$HOME/DotFiles/theme/swaylock/config"

@@ -1,0 +1,28 @@
+[mgr]
+cwd = { fg = "#4C9EFF" }
+hovered = { fg = "#F2F4F7", bg = "#20242B" }
+preview_hovered = { bg = "#20242B" }
+tab_active = { fg = "#0E1013", bg = "#4C9EFF" }
+tab_inactive = { fg = "#8B93A1", bg = "#171A1F" }
+border_style = { fg = "#2C313A" }
+
+[status]
+overall = { bg = "#171A1F" }
+progress_normal = { fg = "#4C9EFF", bg = "#2C313A" }
+progress_error = { fg = "#F2555A", bg = "#2C313A" }
+
+[input]
+border = { fg = "#4C9EFF" }
+selected = { bg = "#20242B" }
+
+[tasks]
+border = { fg = "#2C313A" }
+hovered = { fg = "#F2F4F7", bg = "#20242B" }
+
+# yazi's own file-type colours (orange images, green archives, ...) are outside the palette:
+# folders are bold, everything else is plain text
+[filetype]
+rules = [
+  { url = "*/", fg = "#F2F4F7", bold = true },
+  { url = "*", fg = "#F2F4F7" },
+]

@@ -63,7 +63,7 @@ MENU = [
         ("One window", r'^screenshot-window$'),
     ]),
     ("Session", [
-        ("Lock", r'"orbit-lock"'),
+        ("Lock", r'orbit-lock"'),
         ("Power menu", r'"wlogout"'),
         ("Screen off", r'^power-off-monitors$'),
         ("Move the pill", r'"pill" "cycle"'),

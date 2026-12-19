@@ -19,7 +19,7 @@ Singleton {
     })
 
     FileView {
-        path: "/run/current-system/sw/share/rice-theme/tokens.json"
+        path: Quickshell.env("HOME") + "/DotFiles/theme/tokens.json"
         onLoaded: { try { root.tokens = JSON.parse(text()) } catch (e) {} }
     }
 

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Auto-lock and sleep (ported from nixos/modules/idle.nix). Off by default, as on NixOS.
+#   orbit-idle on | off | status   start or stop it for this session (also a switch in the System panel)
+#   orbit-idle run                 what swayidle.service runs: lock after 5 min, screen off after 6,
+#                                  suspend after 20 on battery only; always lock before sleep
+# To start it with every login: systemctl --user add-wants graphical-session.target swayidle.service
+here=$(dirname "$(readlink -f "$0")")
+case "${1:-status}" in
+  on)     systemctl --user start swayidle && echo "auto-lock and sleep: on" ;;
+  off)    systemctl --user stop swayidle && echo "auto-lock and sleep: off" ;;
+  status) if systemctl --user is-active --quiet swayidle; then echo on; else echo off; fi ;;
+  run)
+    exec swayidle -w \
+      timeout 300 "$here/orbit-lock" \
+      timeout 360 "niri msg action power-off-monitors" resume "niri msg action power-on-monitors" \
+      timeout 1200 "$here/orbit-idle suspend-on-battery" \
+      before-sleep "$here/orbit-lock" \
+      lock "$here/orbit-lock" ;;
+  suspend-on-battery)  # ACAD/online is 0 on battery, 1 on AC
+    [ "$(cat /sys/class/power_supply/ACAD/online 2>/dev/null)" = 0 ] && exec systemctl suspend
+    exit 0 ;;
+  *) echo "usage: orbit-idle on|off|status|run" >&2; exit 2 ;;
+esac

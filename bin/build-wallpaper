@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Builds the Earth wallpaper files into theme/wallpaper (ported from nixos/modules/wallpaper/default.nix).
+# Needs qt6-shadertools and ffmpeg. Downloads two NASA images (about 10 MB), checked by hash.
+set -euo pipefail
+repo=$(dirname "$(dirname "$(readlink -f "$0")")")
+out=$repo/theme/wallpaper
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+nasa=https://assets.science.nasa.gov/content/dam/science/esd/eo/images
+mkdir -p "$out"
+
+/usr/lib/qt6/bin/qsb --qt6 -o "$out/earth.frag.qsb" "$repo/nixos/modules/wallpaper/earth.frag"
+
+texture() { # name url sha256(base64)
+  curl -fsSL -o "$tmp/$1" "$2"
+  [ "$(openssl dgst -sha256 -binary "$tmp/$1" | base64)" = "$3" ] || { echo "$1: hash mismatch" >&2; exit 1; }
+  ffmpeg -v error -y -i "$tmp/$1" -vf scale=4096:2048:flags=lanczos -frames:v 1 -update 1 -q:v 3 "$out/$1"
+}
+texture earth-day.jpg   "$nasa/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x5400x2700.jpg" 9217lEReiXWnVchJ3aqT7Qe34BEY+wt+a8VUamjBjVw=
+texture earth-night.jpg "$nasa/imagerecords/144000/144898/BlackMarble_2016_3km.jpg" IwqsRIrmjDWL5DPdUYiIzMs6hcz2b3tEMmRBwyStZyU=
