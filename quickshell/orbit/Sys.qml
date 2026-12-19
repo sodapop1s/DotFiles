@@ -10,11 +10,8 @@ Singleton {
     id: root
 
     // ── battery ──
-    // The BIOS stops charging at 80%, so 80% counts as full: the pill scales to it (the panel shows the real figure).
-    readonly property int batCap: 80
     property int batPct: 0
     property string batStatus: "Unknown"
-    readonly property int batLevel: Math.min(100, Math.round(batPct * 100 / batCap))
     readonly property bool charging: batStatus === "Charging"
     readonly property bool onBattery: batStatus === "Discharging"
     FileView { id: capFile;  path: "/sys/class/power_supply/BAT1/capacity"; onLoaded: root.batPct = parseInt(text()) || 0 }
@@ -47,12 +44,15 @@ Singleton {
 
     // ── network: "connected" | "limited" | "none" ──
     property string netState: "connected"
+    property bool wired: false
     Process {
         id: netQuery
-        command: ["nmcli", "-t", "-f", "CONNECTIVITY,STATE", "general"]
+        command: ["sh", "-c", "nmcli -t -f CONNECTIVITY,STATE general; nmcli -t -f TYPE connection show --active"]
         stdout: StdioCollector {
             onStreamFinished: {
-                var p = text.trim().split(":")
+                var lines = text.trim().split("\n")
+                var p = lines[0].split(":")
+                root.wired = lines.indexOf("802-3-ethernet") > 0
                 var conn = p[0], state = p[1] || ""
                 root.netState = state.indexOf("connected") !== 0 ? "none"
                               : (conn === "full" || conn === "unknown") ? "connected" : "limited"
@@ -85,7 +85,7 @@ Singleton {
 
     // ── where the pill sits: top or bottom, and whether it reserves its own strip (windows then start below it) ──
     property string pillPosition: "top"
-    property bool pillReserve: false
+    property bool pillReserve: true
     FileView {
         id: pillStore
         path: Quickshell.env("HOME") + "/.local/state/qs-orbit-pill.json"
@@ -93,7 +93,7 @@ Singleton {
             try {
                 var d = JSON.parse(pillStore.text())
                 if (d.position === "top" || d.position === "bottom") root.pillPosition = d.position
-                root.pillReserve = d.reserve === true
+                root.pillReserve = d.reserve !== false
             } catch (e) {}
         }
     }
