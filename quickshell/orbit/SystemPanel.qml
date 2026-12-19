@@ -29,7 +29,7 @@ Flickable {
     function degrees(v) { return v === undefined ? "—" : v + " °C" }
     readonly property string batteryLine: {
         if (!bat) return ""
-        var out = [bat.status === "Not charging" ? "Charging is held at " + bat.pct + "%" : bat.status]
+        var out = [bat.status === "Not charging" && Sys.batLevel >= 97 ? "Full" : bat.status]
         if (bat.minutes !== null) out.push(mins(bat.minutes) + (bat.status === "Charging" ? " to full" : " left"))
         if (bat.watts > 0) out.push(bat.watts + " W")
         return out.join("  ·  ")
@@ -57,9 +57,9 @@ Flickable {
         Dial {
             visible: bat !== null
             label: "Battery"
-            value: bat ? bat.pct + "%" : "—"
-            fraction: bat ? bat.pct / 100 : 0
-            tone: !bat ? Theme.text : bat.status === "Charging" ? Theme.good : bat.pct <= 10 ? Theme.crit : bat.pct <= 20 ? Theme.warn : Theme.text
+            value: Sys.batLevel + "%"
+            fraction: Sys.batLevel / 100
+            tone: Sys.batTone
         }
     }
 

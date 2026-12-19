@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BAT = Path("/sys/class/power_supply/BAT1")
+CAP = 80    # the BIOS stops charging here (batCap in Sys.qml)
 
 
 def read(p, default=""):
@@ -53,7 +54,7 @@ def battery():
     status = read(BAT / "status")
     minutes = None
     if power > 0:
-        left = now if status == "Discharging" else full - now if status == "Charging" else 0
+        left = now if status == "Discharging" else max(0, full * CAP // 100 - now) if status == "Charging" else 0
         minutes = round(60 * left / power) if left else None
     design = int(read(BAT / "energy_full_design", "0"))
     health = round(100 * full / design) if design else None
