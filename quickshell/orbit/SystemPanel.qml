@@ -46,6 +46,7 @@ Flickable {
         onMoved: v => { audio.volume = v; if (audio.muted) audio.muted = false }
         onIconClicked: audio.muted = !audio.muted
     }
+    PowerModes { Layout.topMargin: -6 }
 
     RowLayout {
         Layout.fillWidth: true
