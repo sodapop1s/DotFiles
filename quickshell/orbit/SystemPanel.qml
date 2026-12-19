@@ -27,6 +27,9 @@ Flickable {
     component Label: Text { color: Theme.muted; font { family: Theme.fontUi; pixelSize: 11; capitalization: Font.AllUppercase; letterSpacing: 1 } }
     component Rule: Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.hairline }
 
+    PowerSection { active: flick.open }
+    Rule {}
+
     Label { text: "Quick settings" }
     QuickSettings { onManage: tab => flick.manage(tab) }
     Rule {}
