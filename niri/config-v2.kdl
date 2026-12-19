@@ -100,8 +100,6 @@ layout {
 
 // Quickshell bar (notification daemon is built into the shell)
 spawn-at-startup "qs" "-c" "/home/soda/.config/quickshell/orbit"
-// Spotify playback daemon (the bar's Spotify view controls it)
-spawn-at-startup "spotify_player" "-d"
 // orbit draws its own wallpaper (Wallpaper.qml), so no swww-daemon here
 spawn-at-startup "xwayland-satellite" ":0"
 // asks for your password when a GUI app needs admin rights
