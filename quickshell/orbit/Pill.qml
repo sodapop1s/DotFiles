@@ -25,7 +25,7 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    readonly property color batTone: Sys.charging ? Theme.good : Sys.batPct <= 10 ? Theme.crit : Sys.batPct <= 20 ? Theme.warn : Theme.text
+    readonly property color batTone: Sys.charging ? Theme.good : Sys.batLevel <= 10 ? Theme.crit : Sys.batLevel <= 20 ? Theme.warn : Theme.text
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property var audio: sink ? sink.audio : null
     PwObjectTracker { objects: [pill.sink].filter(n => n) }
@@ -140,10 +140,10 @@ PanelWindow {
                     }
                     ShapePath {
                         strokeWidth: 3; strokeColor: pill.batTone; fillColor: "transparent"; capStyle: ShapePath.RoundCap
-                        PathAngleArc { centerX: 8; centerY: 8; radiusX: 6.5; radiusY: 6.5; startAngle: -90; sweepAngle: 3.6 * Math.max(1, Math.min(100, Sys.batPct)) }
+                        PathAngleArc { centerX: 8; centerY: 8; radiusX: 6.5; radiusY: 6.5; startAngle: -90; sweepAngle: 3.6 * Math.max(1, Math.min(100, Sys.batLevel)) }
                     }
                 }
-                Label { text: Sys.batPct + "%"; color: pill.batTone }
+                Label { text: Sys.batLevel + "%"; color: pill.batTone }
             }
         }
     }

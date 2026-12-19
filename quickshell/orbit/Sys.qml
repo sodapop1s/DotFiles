@@ -10,8 +10,12 @@ Singleton {
     id: root
 
     // ── battery ──
+    // The BIOS stops charging at 80% to spare the battery, so 80% counts as full: the notch scales to it
+    // (the System panel shows the real figure).
+    readonly property int batCap: 80
     property int batPct: 0
     property string batStatus: "Unknown"
+    readonly property int batLevel: Math.min(100, Math.round(batPct * 100 / batCap))
     readonly property bool charging: batStatus === "Charging"
     readonly property bool onBattery: batStatus === "Discharging"
     FileView { id: capFile;  path: "/sys/class/power_supply/BAT1/capacity"; onLoaded: root.batPct = parseInt(text()) || 0 }
